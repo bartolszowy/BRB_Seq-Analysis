@@ -44,6 +44,9 @@ Existing envs now also used: `brb_pipeline` (cutadapt 5.2, STAR 2.7.11b, feature
 - Fixed `star --version` -> `STAR --version`; removed a stray `)` in the polyA grep; joined a broken line continuation in the temp-file `rm`; commented out the old `R_LIBS_SITE` path.
 - Updated usage text and change-log comment.
 
+### Documentation
+- README rewritten: updated script names, environment setup, mapping file format (5 columns, cleaning steps), which script produces which counts, step-by-step checks and a troubleshooting table.
+
 ### Notes
 - Tool versions are now much newer than before (e.g. cutadapt 2.10 -> 5.2, STAR 2.7.6a -> 2.7.11b, featureCounts 2.0.2 -> 2.1.1, MultiQC 1.13 -> 1.33). Versions are recorded in each run's log files. Results from runs before and after this change may differ slightly.
 - The MultiQC configs were written for MultiQC 1.13. Check that the first 1.33 report has all expected sections (FastQC, STAR, featureCounts, RSeQC, Qualimap).
@@ -54,4 +57,5 @@ Existing envs now also used: `brb_pipeline` (cutadapt 5.2, STAR 2.7.11b, feature
 - Verified on compute nodes: fastqc 0.12.1 env, brb_pipeline tool versions, rnaseq_reporting MultiQC 1.33, Qualimap env.
 - The full-run two-stage job was run with these changes. Its MultiQC report and count matrix still need to be checked before tagging. The earlier spike-in run predates the brb_pipeline and Qualimap changes (it ran with the spack tools), so it was not run with this exact version.
 - `Multiplex_BRB_Align_Counts_261204.sh` has started successfully (log shows correct barcode/UMI values and cutadapt 5.2) but had not finished at the time of writing, so its dedup count output is untested.
-- Open: apply the MultiQC `PATH` change to `BRB_MultiQC_SpikeIn_261113.sh`; move fastqc/qualimap/r_counts into a documented, version-pinned location (or ask HTCF to rebuild the bmlab spack for Rocky 9).
+- `BRB_MultiQC_SpikeIn_261113.sh` has the MultiQC `PATH` change but has not yet been run with MultiQC 1.33 on a Rocky 9 node.
+- Open: ask HTCF to rebuild the bmlab spack for Rocky 9, or keep the env creation commands in the README as the supported setup.
